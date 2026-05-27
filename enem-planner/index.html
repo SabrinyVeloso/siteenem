@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Planner de estudos ENEM com cronograma, dashboard, pomodoro e redação." />
+  <title>ENEM Planner | Estudos Inteligentes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand-wrap">
+      <button id="menuToggle" class="icon-btn" aria-label="Abrir menu">☰</button>
+      <div>
+        <h1>ENEM Planner</h1>
+        <p class="subtitle">Seu app clean roxinho de produtividade</p>
+      </div>
+    </div>
+
+    <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema">
+      <span id="themeText">Modo escuro</span>
+    </button>
+  </header>
+
+  <aside id="mobileMenu" class="mobile-menu" aria-label="Menu principal">
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#cronograma">Cronograma</a>
+      <a href="#pomodoro">Pomodoro</a>
+      <a href="#redacao">Redação</a>
+      <a href="#conquistas">Conquistas</a>
+      <a href="#estudos">Estudos</a>
+      <a href="#recursos">Recursos</a>
+    </nav>
+  </aside>
+
+  <main class="app-shell">
+    <section id="dashboard" class="card hero-card reveal">
+      <div>
+        <p class="chip">Meta da semana</p>
+        <h2 id="daysCounter">Faltam -- dias para o ENEM</h2>
+        <p class="hero-note">Curso desejado: <strong>Rádio e TV</strong></p>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-head">
+          <span>Progresso semanal</span>
+          <strong id="progressPercent">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <p id="weeklyGoal" class="muted">0/6 conteúdos concluídos</p>
+      </div>
+    </section>
+
+    <section class="dashboard-grid reveal">
+      <article class="card metric-card">
+        <p>Porcentagem concluída</p>
+        <h3 id="metricCompletion">0%</h3>
+      </article>
+      <article class="card metric-card">
+        <p>Sequência de estudos</p>
+        <h3 id="metricStreak">0 dias</h3>
+      </article>
+      <article class="card metric-card">
+        <p>Melhor matéria</p>
+        <h3 id="metricBestSubject">-</h3>
+      </article>
+      <article class="card metric-card">
+        <p>Matéria para revisar</p>
+        <h3 id="metricReviewSubject">-</h3>
+      </article>
+    </section>
+
+    <section id="cronograma" class="card reveal">
+      <div class="section-title-row">
+        <h2>Cronograma semanal</h2>
+        <span class="pill">Dom, Seg, Qua, Qui</span>
+      </div>
+      <p class="muted">Terça é folga estratégica. Foque em qualidade e constância.</p>
+      <div id="studyGrid" class="study-grid"></div>
+    </section>
+
+    <section id="pomodoro" class="card reveal">
+      <div class="section-title-row">
+        <h2>Pomodoro</h2>
+        <span class="pill">25 minutos</span>
+      </div>
+      <div class="pomodoro-wrap">
+        <div id="pomodoroDisplay" class="pomodoro-display">25:00</div>
+        <div class="pomodoro-actions">
+          <button id="startPomodoro" class="btn btn-primary">Iniciar</button>
+          <button id="resetPomodoro" class="btn btn-soft">Resetar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="redacao" class="card reveal">
+      <div class="section-title-row">
+        <h2>Área de redação</h2>
+        <span class="pill">Treino autoral</span>
+      </div>
+      <label class="field-label" for="essayTheme">Tema da redação</label>
+      <input id="essayTheme" class="text-input" type="text" placeholder="Ex.: Desafios da inclusão digital no Brasil" />
+
+      <label class="field-label" for="essayText">Seu texto</label>
+      <textarea id="essayText" class="text-area" placeholder="Escreva sua redação aqui..."></textarea>
+      <p class="muted">Salvamento automático ativado.</p>
+    </section>
+
+    <section id="conquistas" class="card reveal">
+      <div class="section-title-row">
+        <h2>Conquistas</h2>
+        <span class="pill">Badges</span>
+      </div>
+      <div class="badges-grid">
+        <article id="badge-streak" class="badge-card locked">
+          <h3>🔥 7 dias estudando</h3>
+          <p>Complete uma sequência de 7 dias.</p>
+        </article>
+        <article id="badge-completion" class="badge-card locked">
+          <h3>📚 10 conteúdos concluídos</h3>
+          <p>Conclua 10 conteúdos no total.</p>
+        </article>
+        <article id="badge-essay" class="badge-card locked">
+          <h3>✍️ Primeira redação</h3>
+          <p>Escreva sua primeira redação.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="estudos" class="card reveal">
+      <div class="section-title-row">
+        <h2>Área de estudos</h2>
+        <span class="pill">Estratégia ENEM</span>
+      </div>
+
+      <div class="study-area-grid">
+        <article class="sub-card">
+          <h3>Matérias prioritárias</h3>
+          <ul>
+            <li>Matemática</li>
+            <li>Linguagens</li>
+            <li>Redação</li>
+            <li>Ciências da Natureza</li>
+            <li>Ciências Humanas</li>
+          </ul>
+        </article>
+
+        <article class="sub-card">
+          <h3>Revisão automática</h3>
+          <ul id="autoReviewList"></ul>
+        </article>
+
+        <article class="sub-card">
+          <h3>Matérias mais perdidas</h3>
+          <ul id="lostSubjectsList"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="recursos" class="resources-stack reveal">
+      <article class="card">
+        <h2>Videoaulas</h2>
+        <div class="resource-grid">
+          <a href="https://www.youtube.com/@FerrettoMatematica" target="_blank" rel="noopener noreferrer">Ferretto Matemática</a>
+          <a href="https://www.youtube.com/@ProfessorNoslen" target="_blank" rel="noopener noreferrer">Professor Noslen</a>
+          <a href="https://www.youtube.com/@biologiatotalbr" target="_blank" rel="noopener noreferrer">Biologia Total</a>
+          <a href="https://www.youtube.com/results?search_query=Qu%C3%ADmica+em+A%C3%A7%C3%A3o" target="_blank" rel="noopener noreferrer">Química em Ação</a>
+          <a href="https://www.youtube.com/@canalparabolica" target="_blank" rel="noopener noreferrer">Parabólica</a>
+          <a href="https://www.youtube.com/@SeLigaNessaHistoria" target="_blank" rel="noopener noreferrer">Se Liga Nessa História</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Sites para redação</h2>
+        <div class="resource-grid">
+          <a href="https://www.glau.com.vc" target="_blank" rel="noopener noreferrer">Glau</a>
+          <a href="https://www.imaginie.com.br" target="_blank" rel="noopener noreferrer">Imaginie</a>
+          <a href="https://www.projetoredacao.com.br" target="_blank" rel="noopener noreferrer">Projeto Redação</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Sites para exercícios</h2>
+        <div class="resource-grid">
+          <a href="https://pt.khanacademy.org" target="_blank" rel="noopener noreferrer">Khan Academy</a>
+          <a href="https://brasilescola.uol.com.br" target="_blank" rel="noopener noreferrer">Brasil Escola</a>
+          <a href="https://www.todamateria.com.br" target="_blank" rel="noopener noreferrer">Toda Matéria</a>
+          <a href="https://mundoeducacao.uol.com.br" target="_blank" rel="noopener noreferrer">Mundo Educação</a>
+          <a href="https://descomplica.com.br" target="_blank" rel="noopener noreferrer">Descomplica</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Sites para simulados</h2>
+        <div class="resource-grid">
+          <a href="https://www.gov.br/inep/pt-br" target="_blank" rel="noopener noreferrer">INEP</a>
+          <a href="https://www.mesalva.com" target="_blank" rel="noopener noreferrer">Me Salva!</a>
+          <a href="https://www.stoodi.com.br" target="_blank" rel="noopener noreferrer">Stoodi</a>
+          <a href="https://descomplica.com.br" target="_blank" rel="noopener noreferrer">Descomplica</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
